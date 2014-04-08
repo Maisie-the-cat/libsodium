@@ -9,20 +9,12 @@
   </PropertyGroup>
   
   <ItemDefinitionGroup>
-    <!--<PreBuildEvent>
-      <Command>$(ProjectDir)..\..\..\..\msvc-scripts\process.bat</Command>
-      <Message>Process .in files</Message>
-    </PreBuildEvent>-->
     <ClCompile>
       <AdditionalIncludeDirectories>$(ProjectDir)..\..\..\..\src\libsodium\include;$(ProjectDir)..\..\..\..\src\libsodium\include\sodium\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DisableSpecificWarnings>4146;4244;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <EnablePREfast>false</EnablePREfast>
       <PreprocessorDefinitions>inline=__inline;NATIVE_LITTLE_ENDIAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <!--<PostBuildEvent>
-      <Command>$(ProjectDir)..\..\..\..\test\default\wintest.bat $(Configuration) $(Platform)</Command>
-      <Message>Run test suite</Message>
-    </PostBuildEvent>-->
   </ItemDefinitionGroup>
 
   <ItemDefinitionGroup Condition="'$(ConfigurationType)' == 'StaticLibrary'">
