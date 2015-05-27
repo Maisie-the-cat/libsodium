@@ -108,13 +108,13 @@ box(void)
     crypto_box_easy(ciphertext, message, message_len, nonce, alice_pk, bob_sk);
     ciphertext_len = crypto_box_MACBYTES + message_len;
 
-    /* send the ciphertext */
-    puts("Bob sends the ciphertext...\n");
+    /* send the nonce and the ciphertext */
+    puts("Bob sends the nonce and the ciphertext...\n");
     printf("Ciphertext len: %zu bytes - Original message length: %zu bytes\n",
            ciphertext_len, message_len);
     puts("Notice the prepended 16 byte authentication token\n");
     fputs("Nonce: ", stdout);
-    print_hex(ciphertext, ciphertext_len);
+    print_hex(nonce, nonce_len);
     putchar('\n');
     fputs("Ciphertext: ", stdout);
     print_hex(ciphertext, ciphertext_len);
