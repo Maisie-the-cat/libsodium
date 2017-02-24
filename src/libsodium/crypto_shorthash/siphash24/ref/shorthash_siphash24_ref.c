@@ -1,23 +1,6 @@
 #include "crypto_shorthash_siphash24.h"
 #include "private/common.h"
-
-#define SIPROUND             \
-    do {                     \
-        v0 += v1;            \
-        v1 = ROTL64(v1, 13); \
-        v1 ^= v0;            \
-        v0 = ROTL64(v0, 32); \
-        v2 += v3;            \
-        v3 = ROTL64(v3, 16); \
-        v3 ^= v2;            \
-        v0 += v3;            \
-        v3 = ROTL64(v3, 21); \
-        v3 ^= v0;            \
-        v2 += v1;            \
-        v1 = ROTL64(v1, 17); \
-        v1 ^= v2;            \
-        v2 = ROTL64(v2, 32); \
-    } while (0)
+#include "shorthash_siphash_ref.h"
 
 int
 crypto_shorthash_siphash24(unsigned char *out, const unsigned char *in,
@@ -34,12 +17,12 @@ crypto_shorthash_siphash24(unsigned char *out, const unsigned char *in,
     uint64_t       m;
     const uint8_t *end  = in + inlen - (inlen % sizeof(uint64_t));
     const int      left = inlen & 7;
-    b                   = ((uint64_t) inlen) << 56;
+
+    b = ((uint64_t) inlen) << 56;
     v3 ^= k1;
     v2 ^= k0;
     v1 ^= k1;
     v0 ^= k0;
-
     for (; in != end; in += 8) {
         m = LOAD64_LE(in);
         v3 ^= m;
